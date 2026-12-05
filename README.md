@@ -82,7 +82,10 @@ On Linux, Playwright may also require system browser dependencies; use its docum
 
 The unit suite covers normalization, matching and pattern validation. The 44 integration tests cover synthetic dynamic pages, frames, supported shadow DOM cases, inputs, restoration, storage behavior, and React/Vue fixtures. Their DOM-based frame probes are regression checks; they do not prove that every rendered or captured frame is free of personal information.
 
-Validation of this source snapshot: dependency installation and all **56 unit tests passed** on Node.js 24.22.3. The 44 integration tests were discovered but **not executed** because the validation environment could not download the full Chromium binary. The screenshots above were retained from earlier development; no new browser capture was made during this check.
+All **56 unit tests passed** on Node.js 24.22.3. With Playwright and Chrome for
+Testing 153 on Linux, **43 of 44 integration tests passed** in the full run. The
+remaining timing test passed when rerun by itself. The screenshots above are
+from earlier development.
 
 To create an unpackable extension archive on a system with the `zip` utility:
 
@@ -99,6 +102,10 @@ The archive contains the extension, license, and safety documents. It does not c
 - It cannot mask browser chrome, autocomplete suggestions, OS notifications, other apps, images, canvas, videos, PDFs, closed shadow roots, or CSS-generated text.
 - Unregistered strings, partial streamed text, unsupported spellings, cross-block text, and unsupported frames may be missed. Pattern matches can also be false positives; phone and postal rules primarily target Japan.
 - Page hiding is fail-open: timeouts, errors, disabled modes, permission changes, or startup timing can leave content visible.
+- Reveal time on large pages varies with the browser, machine, and run
+  conditions. For the synthetic 5,000-row table, the reported median was 214 ms
+  in the full suite and 39 ms when the test ran alone. The test requires a
+  median below 80 ms.
 - DOM replacement can interfere with page behavior, including React hydration. Large or frequently changing pages can be expensive to scan.
 - Blurring preserves field values; it does not erase them. File inputs and other non-text controls are outside the “blur all inputs” behavior.
 - Rule edits from multiple extension windows are not an atomic transaction; concurrent edits can overwrite one another.
