@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <title>バッチ更新（React風のコミット）</title>
+  </head>
+  <body>
+    <h1>1回のタスクで複数箇所をまとめて書き換える</h1>
+    <p>
+      React 等の仮想DOMは、状態変化を1つの同期処理にまとめてDOMへコミットする。
+      散らばった複数ノードの書き換えと、サブツリーのアンマウント/再マウントが
+      同じマイクロタスクの中で一括して起きる状況を再現する。
+    </p>
+    <div id="tree"></div>
+    <button id="commit" style="display: none">commit</button>
+    <script>
+      const SECRETS = [
+        '山田太郎',
+        '架空県架空市架空町9-9-9',
+        'taro.yamada@example.com',
+        '4242 4242 4242 4242',
+        '090-1234-5678'
+      ];
+
+      const tree = document.getElementById('tree');
+
+      // 「コンポーネントツリー」を模したネストしたノードを大量に作る
+      const nodes = [];
+      for (let i = 0; i < 60; i++) {
+        const row = document.createElement('div');
+        row.className = 'component';
+        row.dataset.i = String(i);
+        const label = document.createElement('span');
+        label.textContent = `component #${i}: 通常の内容`;
+        row.appendChild(label);
+        tree.appendChild(row);
+        nodes.push({ row, label });
+      }
+
+      /*
+       * 1回の同期関数の中で:
+       *  - 散らばった10箇所のテキストを書き換える（characterData 相当）
+       *  - 3つのサブツリーを丸ごとアンマウントする
+       *  - 別の3箇所に、秘匿情報を含む新しいサブツリーをマウントする
+       * これを全部1つの関数呼び出し（= 1マイクロタスク）の中で行う。
+       */
+      function commitBatch() {
+        // 散らばった書き換え
+        [3, 11, 19, 27, 35, 43, 51, 5, 25, 55].forEach((i, idx) => {
+          nodes[i].label.textContent = `component #${i}: ${SECRETS[idx % SECRETS.length]}`;
+        });
+
+        // アンマウント
+        [7, 17, 47].forEach((i) => {
+          nodes[i].row.remove();
+        });
+
+        // 秘匿情報入りの新規サブツリーを複数箇所へ同時にマウント
+        [9, 29, 49].forEach((i, idx) => {
+          const wrap = document.createElement('div');
+          wrap.className = 'mounted';
+          const inner = document.createElement('div');
+          const span = document.createElement('span');
+          span.textContent = `mounted #${i}: ${SECRETS[(idx + 2) % SECRETS.length]}`;
+          inner.appendChild(span);
+          wrap.appendChild(inner);
+          nodes[i].row.after(wrap);
+        });
+      }
+
+      // ページ読み込み直後に1回
+      setTimeout(commitBatch, 150);
+
+      // クリックでも試せるようにしておく（手動確認用）
+      document.getElementById('commit').addEventListener('click', commitBatch);
+      document.getElementById('commit').style.display = 'none';
+      window.__commitBatch = commitBatch;
+    </script>
+  </body>
+</html>

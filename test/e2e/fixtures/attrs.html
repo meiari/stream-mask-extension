@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <title>属性だけに入っている場合</title>
+  </head>
+  <body>
+    <h1>テキストノードではなく属性に入っているもの</h1>
+    <p><span id="t" title="山田太郎">ここにカーソルを合わせるとツールチップが出る</span></p>
+    <p><img id="i" alt="架空県架空市架空町9-9-9" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" /></p>
+    <p><input id="p" type="text" placeholder="taro.yamada@example.com" /></p>
+    <p><button id="a" aria-label="090-1234-5678">ボタン</button></p>
+    <p><a id="link" href="https://example.com/users/taro.yamada@example.com">プロフィール</a></p>
+    <div id="slot"></div>
+    <script>
+      setTimeout(() => {
+        const span = document.createElement('span');
+        span.id = 'late';
+        span.title = '山田太郎';
+        span.textContent = '後から足した要素';
+        document.getElementById('slot').appendChild(span);
+      }, 200);
+
+      // 既存要素の属性だけを後から変える
+      setTimeout(() => {
+        document.getElementById('t').setAttribute('title', '架空県架空市架空町9-9-9');
+      }, 400);
+    </script>
+  </body>
+</html>

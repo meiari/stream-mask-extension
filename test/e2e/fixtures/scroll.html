@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <title>無限スクロール</title>
+    <style>
+      .row {
+        height: 60px;
+        border-bottom: 1px solid #ccc;
+        padding: 8px;
+        font: 14px/1.4 sans-serif;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>スクロールで追加される行</h1>
+    <div id="list"></div>
+    <script>
+      const list = document.getElementById('list');
+      const SECRETS = [
+        '山田太郎',
+        '架空県架空市架空町9-9-9',
+        'taro.yamada@example.com',
+        '4242 4242 4242 4242',
+        '090-1234-5678'
+      ];
+      let n = 0;
+
+      function addRows(count) {
+        const frag = document.createDocumentFragment();
+        for (let i = 0; i < count; i++) {
+          const div = document.createElement('div');
+          div.className = 'row';
+          // 3行に1行は秘匿情報を混ぜる
+          div.textContent = n % 3 === 0 ? `#${n} ${SECRETS[n % SECRETS.length]}` : `#${n} 通常の行`;
+          frag.appendChild(div);
+          n++;
+        }
+        list.appendChild(frag);
+      }
+
+      addRows(30);
+      addEventListener('scroll', () => {
+        if (innerHeight + scrollY > document.body.offsetHeight - 200) addRows(20);
+      });
+      window.__addRows = addRows;
+    </script>
+  </body>
+</html>

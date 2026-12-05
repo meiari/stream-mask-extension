@@ -1,0 +1,55 @@
+{
+  "manifest_version": 3,
+  "name": "stream-mask",
+  "version": "0.1.0",
+  "description": "配信中の画面に個人情報が映り込むリスクを減らします。防止するものではありません。",
+  "permissions": [
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "action": {
+    "default_title": "stream-mask",
+    "default_popup": "src/popup/popup.html"
+  },
+  "options_ui": {
+    "page": "src/options/options.html",
+    "open_in_tab": true
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true,
+      "world": "MAIN",
+      "js": [
+        "src/content/shadow-hook.js"
+      ]
+    },
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true,
+      "js": [
+        "src/common/normalize.js",
+        "src/common/patterns.js",
+        "src/common/matcher.js",
+        "src/common/storage.js",
+        "src/content/masker.js",
+        "src/content/observer.js",
+        "src/content/main.js"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <title>stream-mask 設定</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main>
+      <h1>stream-mask</h1>
+      <p class="lead">配信中の画面に個人情報が映り込む<strong>リスクを減らす</strong>ための拡張です。</p>
+
+      <section id="disclaimer" class="card warn">
+        <h2>先に読んでください（この拡張にできないこと）</h2>
+        <p>
+          これは個人情報の露出を<strong>防ぐ</strong>ものではありません。以下は原理的に対処できません。
+        </p>
+        <ul>
+          <li>ブックマークバー、アドレスバーの履歴候補、タブのツールチップ、ダウンロードバーなど<strong>ブラウザのUI</strong></li>
+          <li>ブラウザの外（通知、他のアプリ、デスクトップ、ファイル名）</li>
+          <li>画像・PDF・canvas・動画の中に描かれた文字</li>
+          <li>closed な Shadow DOM の内側</li>
+          <li>リンクにカーソルを合わせたときに左下に出る URL（「リンクを無効化」を有効にすると軽減できますが、リンクが機能しなくなります）</li>
+          <li>登録していない文字列、パターンに当てはまらない表記ゆれ</li>
+        </ul>
+        <p>
+          配信には<strong>この拡張だけに頼らず</strong>、配信専用のブラウザプロファイルを用意し、
+          画面全体ではなく<strong>ウィンドウ単位でキャプチャ</strong>してください。
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>動作</h2>
+        <label class="row"><input type="checkbox" id="enabled" /><span><b>拡張を有効にする</b></span></label>
+        <label class="row"
+          ><input type="checkbox" id="blackout" /><span
+            ><b>確実性重視モード</b><small
+              >ページを読み込む間いったん非表示にします。初回処理の完了時、タイムアウト時、エラー時に表示を戻すため、未処理の情報が見えることがあります。無効にすると一時非表示は行いません。処理時間や漏れ防止は保証されません。</small
+            ></span
+          ></label
+        >
+        <label class="row"
+          ><input type="checkbox" id="blurAllInputs" /><span
+            ><b>入力欄をすべてぼかす</b><small>中身に関係なく input / textarea をぼかします。配信中の保険に。</small></span
+          ></label
+        >
+        <label class="row"
+          ><input type="checkbox" id="maskTitle" /><span
+            ><b>タブ名もマスクする</b><small>タブに表示されるページタイトルにも同じルールを適用します。</small></span
+          ></label
+        >
+        <label class="row"
+          ><input type="checkbox" id="neutralizeLinks" /><span
+            ><b>ヒットしたリンクを無効化する</b
+            ><small>ホバー時に左下へ出る URL を隠せますが、そのリンクは押しても移動しなくなります。既定は無効。</small></span
+          ></label
+        >
+      </section>
+
+      <section class="card">
+        <h2>パターン検出</h2>
+        <p class="note">登録なしで自動的に見つけて隠します。</p>
+        <div id="patterns"></div>
+      </section>
+
+      <section class="card">
+        <h2>登録した文字列</h2>
+        <p class="note">
+          本名・住所・所属など、パターンでは拾えないものを登録します。ドメインは空欄なら全サイト。
+          全角・半角、スペースの有無、カタカナ・ひらがな、ハイフンの種類、主な旧字体（髙・﨑・邊 など）の違いは同じものとして扱います。
+          「単語単位」は英数字の語にのみ効きます（日本語には語の区切りがないため）。
+          <code>example.com</code> はサブドメインも含み、<code>*.example.com</code> はサブドメインのみです。
+        </p>
+        <form id="add-form" class="add-form">
+          <input type="text" id="new-text" placeholder="隠したい文字列" required />
+          <input type="text" id="new-domains" placeholder="ドメイン（カンマ区切り・空欄で全サイト）" />
+          <button type="submit">追加</button>
+        </form>
+        <table id="rules">
+          <thead>
+            <tr>
+              <th>有効</th>
+              <th>文字列</th>
+              <th>ドメイン</th>
+              <th>大小区別</th>
+              <th>単語単位</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <p class="note" id="rules-empty">まだ登録がありません。</p>
+      </section>
+
+      <section class="card">
+        <h2>無効にしたサイト</h2>
+        <ul id="disabled-sites"></ul>
+        <p class="note" id="disabled-empty">ありません。</p>
+      </section>
+
+      <section class="card">
+        <h2>バックアップ</h2>
+        <p class="note">
+          設定は <code>chrome.storage.local</code> にのみ保存され、Google アカウントには同期されません。
+          保存内容やエクスポートした JSON は拡張によって暗号化されません。登録内容そのものが秘匿対象です。
+          配信に設定画面やポップアップを映さず、エクスポートしたファイルを公開しないでください。
+        </p>
+        <div class="row-buttons">
+          <button id="export">エクスポート</button>
+          <button id="import-btn">インポート</button>
+          <input type="file" id="import" accept="application/json" hidden />
+        </div>
+      </section>
+
+      <p class="status" id="status" role="status"></p>
+      <p class="note">
+        設定の変更は開いているページにもすぐ反映されます（無効にしたり登録を消したりすると、隠していた文字列は元に戻ります）。
+      </p>
+    </main>
+    <script src="../common/normalize.js"></script>
+    <script src="../common/patterns.js"></script>
+    <script src="../common/matcher.js"></script>
+    <script src="../common/storage.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>

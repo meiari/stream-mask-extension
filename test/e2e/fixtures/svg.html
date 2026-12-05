@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <title>SVG内テキスト</title>
+  </head>
+  <body>
+    <h1>SVG の &lt;text&gt; / &lt;tspan&gt; / &lt;title&gt;</h1>
+
+    <!-- 初期HTMLに含まれるケース。チャートのラベルなどを想定 -->
+    <svg id="chart" width="400" height="120" viewBox="0 0 400 120">
+      <title>担当: 山田太郎</title>
+      <rect x="0" y="0" width="400" height="120" fill="#eee" />
+      <text x="10" y="30" font-size="14">氏名: 山田太郎</text>
+      <text x="10" y="55" font-size="14">
+        <tspan>連絡先: </tspan><tspan>taro.yamada@example.com</tspan>
+      </text>
+    </svg>
+
+    <div id="slot"></div>
+
+    <script>
+      // tagName の実際の値を記録しておく（大文字化されるかどうかの確認用）
+      window.__svgTagName = document.getElementById('chart').tagName;
+      window.__svgTextTagName = document.querySelector('#chart text').tagName;
+
+      // 後から挿入される SVG（レポート生成系のUIでよくあるパターン）
+      setTimeout(() => {
+        const ns = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(ns, 'svg');
+        svg.setAttribute('width', '400');
+        svg.setAttribute('height', '60');
+        const text = document.createElementNS(ns, 'text');
+        text.setAttribute('x', '10');
+        text.setAttribute('y', '30');
+        text.textContent = '住所: 架空県架空市架空町9-9-9';
+        svg.appendChild(text);
+        document.getElementById('slot').appendChild(svg);
+      }, 250);
+    </script>
+  </body>
+</html>

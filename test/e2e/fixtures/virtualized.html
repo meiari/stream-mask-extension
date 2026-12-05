@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <title>仮想スクロール（DOM再利用）</title>
+    <style>
+      #viewport {
+        height: 400px;
+        overflow-y: auto;
+        position: relative;
+        border: 1px solid #ccc;
+      }
+      .row {
+        position: absolute;
+        left: 0;
+        right: 0;
+        height: 40px;
+        line-height: 40px;
+        padding: 0 8px;
+        border-bottom: 1px solid #eee;
+        font: 14px sans-serif;
+        box-sizing: border-box;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>react-window 等が使う「固定プールのDOM要素を使い回す」方式</h1>
+    <p>
+      新しい要素を追加するのではなく、画面に映る分だけの要素を最初に作り、
+      スクロールに応じて中身のテキストと transform だけを書き換える。
+    </p>
+    <div id="viewport">
+      <div id="spacer" style="height: 0"></div>
+    </div>
+    <script>
+      const ROW_H = 40;
+      const TOTAL = 500;
+      const POOL_SIZE = 16; // 画面に映る行数+余白ぶんだけ用意する
+
+      const SECRETS = [
+        '山田太郎',
+        '架空県架空市架空町9-9-9',
+        'taro.yamada@example.com',
+        '4242 4242 4242 4242',
+        '090-1234-5678'
+      ];
+
+      function rowText(i) {
+        return i % 4 === 0 ? `#${i} ${SECRETS[i % SECRETS.length]}` : `#${i} 通常の行`;
+      }
+
+      const viewport = document.getElementById('viewport');
+      const spacer = document.getElementById('spacer');
+      spacer.style.height = TOTAL * ROW_H + 'px';
+
+      // 固定数のプールを作る。この後は一切 appendChild しない。
+      const pool = [];
+      for (let i = 0; i < POOL_SIZE; i++) {
+        const div = document.createElement('div');
+        div.className = 'row';
+        div.dataset.pool = String(i);
+        viewport.appendChild(div);
+        pool.push(div);
+      }
+
+      function render() {
+        const scrollTop = viewport.scrollTop;
+        const firstIndex = Math.max(0, Math.floor(scrollTop / ROW_H) - 2);
+        for (let slot = 0; slot < pool.length; slot++) {
+          const index = firstIndex + slot;
+          const el = pool[slot];
+          if (index >= TOTAL) {
+            el.style.display = 'none';
+            continue;
+          }
+          el.style.display = '';
+          el.style.transform = `translateY(${index * ROW_H}px)`;
+          // ここがポイント: 要素は使い回し、中身のテキストだけを差し替える
+          el.textContent = rowText(index);
+        }
+      }
+
+      render();
+      viewport.addEventListener('scroll', render);
+      window.__vRender = render;
+    </script>
+  </body>
+</html>

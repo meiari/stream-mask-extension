@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>担当 山田太郎 のページ</title>
+<style>
+  body { font: 15px/1.6 "Noto Sans CJK JP", sans-serif; margin: 20px; width: 760px; color: #222; }
+  h2 { font-size: 14px; margin: 18px 0 6px; color: #666; border-bottom: 1px solid #ddd; }
+  .card { border: 1px solid #ccc; border-radius: 6px; padding: 8px 12px; margin: 6px 0; }
+  table { border-collapse: collapse; } td, th { border: 1px solid #ccc; padding: 3px 8px; font-size: 13px; }
+  mark { background: #ff0; } .last { font-weight: bold; } .chat b { color: #06c; }
+  input, textarea { font: 14px sans-serif; width: 300px; } .big { font-size: 28px; font-weight: bold; }
+</style></head>
+<body>
+  <h2>1. 通常の本文・見出し・大きな文字</h2>
+  <p class="big">山田太郎</p>
+  <p>担当は山田太郎です。住所は架空県架空市架空町9-9-9、メールは taro.yamada@example.com、電話は 090-1234-5678。</p>
+
+  <h2>2. 要素にまたがる（ハイライト・姓名別span・リンク）</h2>
+  <p>検索結果: 担当 <mark>山田</mark>太郎 さん</p>
+  <p>氏名: <span class="last">山田</span> <span>太郎</span></p>
+  <p>連絡: <a href="#">taro.yamada</a>@example.com</p>
+
+  <h2>3. 表記揺れ</h2>
+  <p>全角: ０９０－１２３４－５６７８ / 〒１２３－４５６７ / ｔａｒｏ．ｙａｍａｄａ＠ｅｘａｍｐｌｅ．ｃｏｍ</p>
+  <p>空白: 山田　太郎 / 均等割付: 山 田 太 郎 / 括弧: 03(1234)5678</p>
+
+  <h2>4. 表・カード</h2>
+  <table><tr><th>名前</th><th>メール</th><th>注文番号</th></tr>
+    <tr><td>山田太郎</td><td>taro.yamada@example.com</td><td>0123456789</td></tr>
+    <tr><td>佐藤花子</td><td>hanako@example.org</td><td>A-100234</td></tr></table>
+  <div class="card">カード: 4242 4242 4242 4242（有効期限 12/29）</div>
+
+  <h2>5. ルビ・チャット</h2>
+  <p><ruby>山<rt>やま</rt>田<rt>だ</rt></ruby><ruby>太郎<rt>たろう</rt></ruby> 様</p>
+  <div class="chat" id="chat"></div>
+
+  <h2>6. 入力欄（一致するものだけぼける）</h2>
+  <input value="山田太郎"> <input value="関係ない値"><br>
+  <textarea rows="2">送付先: 架空県架空市架空町9-9-9</textarea>
+
+  <h2>7. 誤検出してはいけないもの</h2>
+  <p>注文番号 0123456789 / 2024-09-24 12:34 / 山田花子 / 型番 150-0001 / ¥1,234,567</p>
+  <script>
+    const toks = ['<b>bot</b>: ご連絡先は ', 'taro', '.yamada', '@exam', 'ple.com', ' ですね'];
+    toks.forEach((t, i) => setTimeout(() => document.getElementById('chat').insertAdjacentHTML('beforeend', t), 50 * i));
+  </script>
+</body></html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>declarative shadow dom</title></head>
+<body>
+  <h1>宣言的 Shadow DOM（SSR された Web Components でよく使われる）</h1>
+  <div id="host">
+    <template shadowrootmode="open">
+      <p>DSD の中: 山田太郎</p>
+      <slot></slot>
+    </template>
+  </div>
+  <div id="late"></div>
+  <script>
+    // 後から setHTMLUnsafe で宣言的 Shadow DOM を差し込む
+    setTimeout(() => {
+      document.getElementById('late').setHTMLUnsafe(
+        '<div id="host2"><template shadowrootmode="open"><p>DSD 遅延: taro.yamada@example.com</p></template></div>'
+      );
+    }, 300);
+  </script>
+</body></html>

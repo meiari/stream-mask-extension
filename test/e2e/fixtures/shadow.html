@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <title>Shadow DOM</title>
+  </head>
+  <body>
+    <h1>open な shadow root</h1>
+    <div id="host-early"></div>
+    <div id="host-late"></div>
+    <div id="host-nested"></div>
+    <script>
+      // 読み込み時点で作る
+      const early = document.getElementById('host-early').attachShadow({ mode: 'open' });
+      early.innerHTML = '<p>shadow(初期): 山田太郎</p>';
+
+      // 後から作る
+      setTimeout(() => {
+        const late = document.getElementById('host-late').attachShadow({ mode: 'open' });
+        late.innerHTML = '<p>shadow(遅延): taro.yamada@example.com</p>';
+        // さらにその中を後から書き換える
+        setTimeout(() => {
+          const p = document.createElement('p');
+          p.textContent = 'shadow(遅延の中の追加): 090-1234-5678';
+          late.appendChild(p);
+        }, 200);
+      }, 300);
+
+      // 入れ子の shadow root
+      setTimeout(() => {
+        const outer = document.getElementById('host-nested').attachShadow({ mode: 'open' });
+        const inner = document.createElement('div');
+        outer.appendChild(inner);
+        const innerRoot = inner.attachShadow({ mode: 'open' });
+        innerRoot.innerHTML = '<p>shadow(入れ子): 架空県架空市架空町9-9-9</p>';
+      }, 600);
+    </script>
+  </body>
+</html>

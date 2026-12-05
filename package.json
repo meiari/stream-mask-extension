@@ -1,0 +1,25 @@
+{
+  "name": "stream-mask",
+  "version": "0.1.0",
+  "description": "Experimental Chrome extension for reducing accidental personal-information exposure during screen sharing",
+  "private": true,
+  "scripts": {
+    "test": "npm run test:unit && npm run test:e2e",
+    "test:unit": "node --test \"test/unit/*.test.js\"",
+    "test:e2e": "playwright test",
+    "zip": "rm -f stream-mask.zip && zip -r stream-mask.zip manifest.json src LICENSE THIRD_PARTY_NOTICES.md docs/DISCLAIMER.md docs/DISCLAIMER.en.md docs/PRIVACY.md -x '*.DS_Store'"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "vue": "^3.5.43"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "overrides": {
+    "source-map-js": "1.2.2"
+  }
+}

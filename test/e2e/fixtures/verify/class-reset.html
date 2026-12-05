@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>class reset</title></head>
+<body>
+  <h1>html の class を上書きするページ（テーマ切替など）</h1>
+  <input id="plain" value="何でもない値" style="width:300px">
+  <script>
+    setTimeout(() => {
+      // ダークモード切替などで html の class を丸ごと置き換える実装はよくある
+      document.documentElement.className = 'theme-dark';
+      document.body.dataset.done = '1';
+    }, 400);
+  </script>
+</body></html>

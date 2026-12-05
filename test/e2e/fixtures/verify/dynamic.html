@@ -1,0 +1,7 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>dynamic</title></head>
+<body>
+  <h1>後から追加される内容</h1>
+  <div id="slot"></div>
+  <button id="add" onclick="const p=document.createElement('p');p.className='added';p.textContent='追加: 山田太郎';document.getElementById('slot').appendChild(p)">追加</button>
+</body></html>

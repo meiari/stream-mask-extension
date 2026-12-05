@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>rerender</title></head>
+<body>
+  <h1>同じ1箇所を何度も描き直すページ（時計・ステータス表示など）</h1>
+  <p id="who"></p>
+  <script>
+    let n = 0;
+    const iv = setInterval(() => {
+      document.getElementById('who').textContent = 'ログイン中: 山田太郎 (' + (n++) + ')';
+      if (n >= 20) { clearInterval(iv); document.body.dataset.done = '1'; }
+    }, 20);
+  </script>
+</body></html>

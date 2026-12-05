@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <title>遅延挿入</title>
+  </head>
+  <body>
+    <h1>遅れて挿入される要素</h1>
+    <div id="out"></div>
+    <script>
+      const out = document.getElementById('out');
+      const add = (label, html) => {
+        const div = document.createElement('div');
+        div.className = 'chunk';
+        div.dataset.label = label;
+        div.innerHTML = html;
+        out.appendChild(div);
+      };
+
+      // 挿入の仕方を変えて、どの経路でも取りこぼさないか見る
+      setTimeout(() => add('t50', '<span>50ms: 山田太郎</span>'), 50);
+      setTimeout(() => {
+        const p = document.createElement('p');
+        p.textContent = '200ms: 架空県架空市架空町9-9-9';
+        out.appendChild(p);
+      }, 200);
+      setTimeout(() => {
+        // 既存ノードのテキストだけを後から差し替える（characterData）
+        const p = document.createElement('p');
+        p.id = 'late';
+        p.textContent = 'まだ空';
+        out.appendChild(p);
+        setTimeout(() => {
+          p.firstChild.nodeValue = '600ms: taro.yamada@example.com';
+        }, 100);
+      }, 500);
+      setTimeout(() => add('t1000', '<span>1000ms: 4242 4242 4242 4242 / 090-1234-5678</span>'), 1000);
+
+      // タイトルも後から変える
+      setTimeout(() => {
+        document.title = '山田太郎 - 更新後';
+      }, 300);
+    </script>
+  </body>
+</html>

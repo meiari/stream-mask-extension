@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>designMode</title></head>
+<body>
+  <h1>designMode のリッチエディタ</h1>
+  <iframe id="ed" width="600" height="120"></iframe>
+  <script>
+    const d = document.getElementById('ed').contentDocument;
+    d.open();
+    d.write('<body><p>宛名: 山田太郎 様</p></body>');
+    d.close();
+    d.designMode = 'on';
+    setTimeout(() => {
+      const p = d.createElement('p');
+      p.textContent = '追記: 山田太郎';
+      d.body.appendChild(p);
+      document.body.dataset.done = '1';
+    }, 300);
+  </script>
+</body></html>

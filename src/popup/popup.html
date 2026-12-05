@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <title>stream-mask</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <span class="name">stream-mask</span>
+      <span class="host" id="host">—</span>
+    </header>
+
+    <label class="row"><input type="checkbox" id="enabled" /><span>拡張を有効にする</span></label>
+    <label class="row"><input type="checkbox" id="site" /><span>このサイトで有効にする</span></label>
+    <label class="row"><input type="checkbox" id="blackout" /><span>確実性重視モード</span></label>
+    <label class="row"><input type="checkbox" id="blurAllInputs" /><span>入力欄をすべてぼかす</span></label>
+
+    <form id="quick" class="quick">
+      <input type="text" id="quick-text" placeholder="この文字列を今すぐ隠す" />
+      <button type="submit">追加</button>
+    </form>
+    <p class="hint" id="quick-hint">開いているページにもすぐ反映されます。</p>
+
+    <div class="stats">
+      <span id="count">—</span>
+      <span id="latency"></span>
+    </div>
+
+    <footer>
+      <button id="reload">再読み込み</button>
+      <button id="options">設定を開く</button>
+    </footer>
+
+    <script src="../common/normalize.js"></script>
+    <script src="../common/patterns.js"></script>
+    <script src="../common/matcher.js"></script>
+    <script src="../common/storage.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

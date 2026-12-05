@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <title>iframe の中</title>
+  </head>
+  <body style="font: 14px sans-serif">
+    <p>iframe(初期): 山田太郎</p>
+    <div id="later"></div>
+    <script>
+      setTimeout(() => {
+        document.getElementById('later').textContent = 'iframe(遅延): 架空県架空市架空町9-9-9';
+      }, 250);
+    </script>
+  </body>
+</html>

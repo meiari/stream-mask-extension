@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <title>入力欄</title>
+    <style>
+      input,
+      textarea {
+        display: block;
+        width: 420px;
+        margin: 8px 0;
+        font: 14px sans-serif;
+      }
+      [contenteditable] {
+        border: 1px solid #999;
+        padding: 6px;
+        width: 420px;
+        font: 14px sans-serif;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>入力欄</h1>
+
+    <!-- 最初から value が入っている -->
+    <input id="prefilled" type="text" value="山田太郎" />
+
+    <!-- textarea の既定値はテキストノード。ここを書き換えると入力内容が壊れる -->
+    <textarea id="area" rows="3">住所: 架空県架空市架空町9-9-9</textarea>
+
+    <!-- 後から JS で value を入れる -->
+    <input id="scripted" type="text" />
+
+    <!-- ユーザーが打ち込む用 -->
+    <input id="typed" type="text" />
+
+    <!-- 秘匿情報を含まない。ぼかされてはいけない -->
+    <input id="innocent" type="text" value="通常の入力値" />
+
+    <!-- テスト側から値を入れて、ぼかしが当たるまでのフレーム数を測る -->
+    <input id="runtime" type="text" />
+
+    <div id="editable" contenteditable="true">編集可能: 090-1234-5678</div>
+
+    <div id="slot"></div>
+
+    <script>
+      setTimeout(() => {
+        document.getElementById('scripted').value = 'taro.yamada@example.com';
+      }, 300);
+
+      // 後から差し込まれる textarea。
+      // HTML パーサと同じ順序（先に要素を DOM へ入れ、そのあとに中身のテキストノードを足す）に
+      // することで、テキストノードが childList 記録として単体で届く経路を通す。
+      setTimeout(() => {
+        const ta = document.createElement('textarea');
+        ta.id = 'late-area';
+        ta.rows = 2;
+        document.getElementById('slot').appendChild(ta);
+        ta.appendChild(document.createTextNode('住所: 架空県架空市架空町9-9-9'));
+      }, 200);
+    </script>
+  </body>
+</html>

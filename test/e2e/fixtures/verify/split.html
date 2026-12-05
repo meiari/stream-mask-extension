@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>split</title></head>
+<body>
+  <h1>要素・テキストノードをまたぐ文字列</h1>
+  <!-- 検索結果のハイライトなど -->
+  <p id="hl">担当: <mark>山田</mark>太郎</p>
+  <!-- 姓と名を別の span で出す UI は非常に多い -->
+  <p id="spans"><span class="last">山田</span><span class="first">太郎</span></p>
+  <p id="email-split"><span>taro.yamada</span>@example.com</p>
+  <p id="phone-split"><a href="#">090</a>-1234-5678</p>
+  <!-- React の {last}{first} は隣接する別テキストノードになる -->
+  <p id="adjacent"></p>
+  <!-- ストリーミング表示（生成AIのチャット等）: トークンごとに appendChild -->
+  <p id="stream"></p>
+  <script>
+    const adj = document.getElementById('adjacent');
+    adj.appendChild(document.createTextNode('氏名: 山田'));
+    adj.appendChild(document.createTextNode('太郎'));
+    const tokens = ['連絡先は', 'taro', '.yamada', '@exam', 'ple.com', ' です'];
+    let i = 0;
+    const iv = setInterval(() => {
+      document.getElementById('stream').appendChild(document.createTextNode(tokens[i++]));
+      if (i >= tokens.length) { clearInterval(iv); document.body.dataset.done = '1'; }
+    }, 40);
+  </script>
+</body></html>

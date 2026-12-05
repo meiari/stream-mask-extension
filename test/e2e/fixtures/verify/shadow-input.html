@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>shadow input</title></head>
+<body>
+  <h1>Web Component 内の入力欄</h1>
+  <my-field id="f"></my-field>
+  <script>
+    customElements.define('my-field', class extends HTMLElement {
+      constructor() {
+        super();
+        this.attachShadow({ mode: 'open' }).innerHTML = '<label>氏名 <input id="in" style="width:300px"></label>';
+      }
+    });
+    // 読み込み後に JS で値を入れる（自動入力・下書き復元など）
+    setTimeout(() => {
+      document.getElementById('f').shadowRoot.getElementById('in').value = '山田太郎';
+      document.body.dataset.done = '1';
+    }, 400);
+  </script>
+</body></html>

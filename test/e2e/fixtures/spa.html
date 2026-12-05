@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <title>SPA</title>
+  </head>
+  <body>
+    <h1>pushState でのページ遷移</h1>
+    <nav>
+      <button id="to-profile">プロフィールへ</button>
+      <button id="to-home">ホームへ</button>
+    </nav>
+    <main id="view"><p>ホーム画面。ここには秘匿情報はありません。</p></main>
+    <script>
+      const view = document.getElementById('view');
+      const routes = {
+        '/home': '<p>ホーム画面。ここには秘匿情報はありません。</p>',
+        '/profile':
+          '<p>氏名: 山田太郎</p><p>住所: 架空県架空市架空町9-9-9</p>' +
+          '<p>メール: taro.yamada@example.com</p><p>電話: 090-1234-5678</p>'
+      };
+
+      function render(path) {
+        view.innerHTML = routes[path] || routes['/home'];
+        document.title = path === '/profile' ? '山田太郎 のプロフィール' : 'SPA';
+      }
+
+      document.getElementById('to-profile').onclick = () => {
+        history.pushState({}, '', 'spa.html?r=profile');
+        render('/profile');
+      };
+      document.getElementById('to-home').onclick = () => {
+        history.pushState({}, '', 'spa.html?r=home');
+        render('/home');
+      };
+      addEventListener('popstate', () => {
+        render(new URL(location.href).searchParams.get('r') === 'profile' ? '/profile' : '/home');
+      });
+    </script>
+  </body>
+</html>

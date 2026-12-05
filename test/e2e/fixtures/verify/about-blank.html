@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>about:blank iframe</title></head>
+<body>
+  <h1>親が中身を書き込む about:blank の iframe（リッチエディタ・広告などで多い）</h1>
+  <iframe id="blank" width="600" height="120"></iframe>
+  <script>
+    const d = document.getElementById('blank').contentDocument;
+    d.open();
+    d.write('<p style="font:14px sans-serif">about:blank: 山田太郎</p>');
+    d.close();
+    setTimeout(() => {
+      const p = d.createElement('p');
+      p.textContent = 'about:blank 遅延: taro.yamada@example.com';
+      d.body.appendChild(p);
+      document.body.dataset.done = '1';
+    }, 300);
+  </script>
+</body></html>

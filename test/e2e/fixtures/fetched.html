@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <title>fetch して描画</title>
+  </head>
+  <body>
+    <h1>fetch した内容を innerHTML で流し込む</h1>
+    <div id="out">読み込み中…</div>
+    <script>
+      // SPA でよくある形。まとまった HTML が一度に入る。
+      fetch('data.json?delay=150')
+        .then((r) => r.json())
+        .then((d) => {
+          document.getElementById('out').innerHTML = d.rows.map((r) => '<p>' + r + '</p>').join('');
+          document.body.dataset.loaded = '1';
+        });
+    </script>
+  </body>
+</html>

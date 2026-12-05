@@ -1,0 +1,12 @@
+node_modules/
+test-results/
+playwright-report/
+stream-mask.zip
+.DS_Store
+.env
+.env.*
+!.env.example
+stream-mask-settings*.json
+*.log
+*.pem
+*.key
